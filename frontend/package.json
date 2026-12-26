@@ -34,15 +34,9 @@
     "@vitejs/plugin-react": "^6.3.0",
     "cross-env": "^10.1.0",
     "jsdom": "^29.1.1",
-    "msw": "^3.0.8",
     "oxlint": "^1.94.0",
     "tailwindcss": "^4.3.5",
     "vite": "^8.4.0",
     "vitest": "^5.1.2"
-  },
-  "msw": {
-    "workerDirectory": [
-      "public"
-    ]
   }
 }

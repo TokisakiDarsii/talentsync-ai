@@ -1,4 +1,4 @@
-﻿import { act, renderHook } from '@testing-library/react'
+import { act, renderHook } from '@testing-library/react'
 import { vi } from 'vitest'
 import {
   listNotifications,
@@ -154,6 +154,31 @@ describe('NotificationProvider', () => {
       data: { application_id: 99 },
       read_at: null,
       created_at: '2026-12-16T09:00:00.000Z',
+    }
+
+    await act(async () => {
+      notificationHandler(incoming)
+    })
+
+    expect(result.current.items[0]).toEqual(incoming)
+    expect(result.current.unread).toBe(2)
+  })
+
+  it('receives real-time interview reminder notifications', async () => {
+    const { result } = renderHook(() => useNotifications(), { wrapper })
+
+    await act(async () => {
+      await Promise.resolve()
+    })
+
+    const incoming = {
+      id: 'interview-reminder-live',
+      type: 'interview_reminder',
+      title: 'Interview reminder',
+      body: 'Your interview is coming up.',
+      data: { interview_id: 25 },
+      read_at: null,
+      created_at: '2026-12-26T09:00:00.000Z',
     }
 
     await act(async () => {

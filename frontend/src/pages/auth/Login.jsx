@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
-import { Link, Navigate, useNavigate } from 'react-router-dom'
-import { Info, LockKeyhole } from 'lucide-react'
+import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
+import { AlertCircle, CheckCircle2, Info, LockKeyhole } from 'lucide-react'
 import PasswordInput from '../../components/auth/PasswordInput'
 import Button from '../../components/ui/Button'
 import Input from '../../components/ui/Input'
@@ -28,6 +28,8 @@ function greeting() {
 export default function Login() {
   const { user, login } = useAuth()
   const navigate = useNavigate()
+  const location = useLocation()
+  const verificationStatus = new URLSearchParams(location.search).get('verified')
   const cooldown = useCooldown()
   const [remembered] = useState(() => read(localStorage, REMEMBER_KEY) ?? '')
   const [expired] = useState(() => read(sessionStorage, EXPIRED_KEY) === '1')
@@ -91,6 +93,20 @@ export default function Login() {
       subtitle={`${greeting()}. Enter your details to continue.`}
       footer={<>New applicant? <Link to="/register" className="font-medium text-brand-700 hover:underline">Create an account</Link></>}
     >
+      {verificationStatus === '1' && (
+        <p role="status" className="mb-4 flex items-start gap-2 rounded-lg bg-green-50 p-2.5 text-sm text-green-800">
+          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+          Your email address has been verified successfully. You can now sign in.
+        </p>
+      )}
+
+      {verificationStatus === 'invalid' && (
+        <p role="alert" className="mb-4 flex items-start gap-2 rounded-lg bg-red-50 p-2.5 text-sm text-red-700">
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+          This verification link is invalid or has expired. Sign in and request a new verification email.
+        </p>
+      )}
+
       {expired && (
         <p role="status" className="mb-4 flex items-start gap-2 rounded-lg bg-blue-50 p-2.5 text-sm text-blue-900">
           <Info className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />

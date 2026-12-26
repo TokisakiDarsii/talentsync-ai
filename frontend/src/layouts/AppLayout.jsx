@@ -3,6 +3,7 @@ import { Outlet, useLocation } from 'react-router-dom'
 import { WifiOff } from 'lucide-react'
 import Sidebar from './Sidebar'
 import Topbar from './Topbar'
+import EmailVerificationBanner from '../components/auth/EmailVerificationBanner'
 import BackToTop from '../components/ui/BackToTop'
 import ErrorBoundary from '../components/ui/ErrorBoundary'
 import Spinner from '../components/ui/Spinner'
@@ -57,6 +58,7 @@ export default function AppLayout() {
         <Sidebar items={navigation[user.role] ?? []} open={menuOpen} onClose={() => setMenuOpen(false)} />
         <div className="lg:pl-64">
           <Topbar onMenu={() => setMenuOpen(true)} />
+          <EmailVerificationBanner />
           {!online && (
             <div role="alert" className="flex items-center justify-center gap-2 bg-amber-100 px-4 py-2 text-sm text-amber-900">
               <WifiOff className="h-4 w-4" aria-hidden="true" />

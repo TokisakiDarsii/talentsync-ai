@@ -8,10 +8,10 @@ import Login from './Login'
 const login = vi.fn()
 vi.mock('../../context/AuthContext', () => ({ useAuth: () => ({ user: null, login }) }))
 
-const setup = () =>
+const setup = (initialEntry = '/login') =>
   render(
     <ThemeProvider>
-      <MemoryRouter>
+      <MemoryRouter initialEntries={[initialEntry]}>
         <Login />
       </MemoryRouter>
     </ThemeProvider>,
@@ -21,6 +21,22 @@ beforeEach(() => {
   login.mockReset()
   localStorage.clear()
   sessionStorage.clear()
+})
+
+it('shows a success message after email verification', () => {
+  setup('/login?verified=1')
+
+  expect(screen.getByRole('status')).toHaveTextContent(
+    'Your email address has been verified successfully. You can now sign in.',
+  )
+})
+
+it('shows an error message for an invalid verification link', () => {
+  setup('/login?verified=invalid')
+
+  expect(screen.getByRole('alert')).toHaveTextContent(
+    'This verification link is invalid or has expired.',
+  )
 })
 
 it('asks for both fields before calling the server', async () => {
