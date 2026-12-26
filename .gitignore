@@ -1,0 +1,50 @@
+﻿# Environment files
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+vendor/
+
+# Build outputs
+dist/
+dist-ssr/
+backend/public/build/
+
+# Local storage and uploads
+backend/storage/app/
+backend/storage/logs/
+
+# Database exports
+*.sql
+*.sql.gz
+*.sqlite
+*.sqlite3
+*.db
+
+# Backup files
+*.bak
+*.backup
+*.old
+
+# Local archives
+legacy_archive/
+
+# Logs
+*.log
+
+# Local tools
+.idea/
+.vscode/
+.phpunit.cache/
+.phpunit.result.cache
+.DS_Store
+Thumbs.db
+
+# Laravel generated cache
+backend/storage/framework/views/*
+!backend/storage/framework/views/.gitignore
+
+# Unused nested Vite project
+frontend/frontend/

@@ -1,0 +1,293 @@
+@import "tailwindcss";
+
+/* One place for the whole look. Change these values to recolor the app. */
+@theme static {
+  --font-sans: "Figtree Variable", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+
+  --color-surface: #fbfdfd;
+
+  /* The sign-in panel keeps these in both themes (they are not redefined under .dark). */
+  --color-hero: #1c3d3c;
+  --color-hero-text: #d8ebea;
+  --color-hero-muted: #b3d8d5;
+  --color-hero-accent: #86c0bb;
+
+  --color-slate-50: #f4f7f7;
+  --color-slate-100: #e9eff0;
+  --color-slate-200: #d9e2e4;
+  --color-slate-300: #bfcbce;
+  --color-slate-400: #8a9a9e;
+  --color-slate-500: #66777b;
+  --color-slate-600: #4e5d61;
+  --color-slate-700: #3b484c;
+  --color-slate-800: #283235;
+  --color-slate-900: #192124;
+  --color-slate-950: #0f1517;
+
+  --color-brand-50: #eef6f6;
+  --color-brand-100: #d8ebea;
+  --color-brand-200: #b3d8d5;
+  --color-brand-300: #86c0bb;
+  --color-brand-400: #55a29c;
+  --color-brand-500: #347f7a;
+  --color-brand-600: #2b6967;
+  --color-brand-700: #245856;
+  --color-brand-800: #1f4947;
+  --color-brand-900: #1c3d3c;
+  --color-brand-950: #0f2423;
+
+  --color-red-50: #fdf0f0;
+  --color-red-100: #fbe0e0;
+  --color-red-200: #f5c2c2;
+  --color-red-300: #ec9a9a;
+  --color-red-400: #e06f6f;
+  --color-red-500: #d44f4f;
+  --color-red-600: #bf3b3b;
+  --color-red-700: #a02f2f;
+  --color-red-800: #832929;
+  --color-red-900: #6b2525;
+  --color-red-950: #451616;
+
+  --color-green-50: #eef8f1;
+  --color-green-100: #d9f0e0;
+  --color-green-200: #b6e1c5;
+  --color-green-300: #86cca0;
+  --color-green-400: #58b37c;
+  --color-green-500: #3a9a62;
+  --color-green-600: #2e7f50;
+  --color-green-700: #266841;
+  --color-green-800: #205436;
+  --color-green-900: #1b452d;
+  --color-green-950: #0f2a1b;
+
+  --color-amber-50: #fdf6e7;
+  --color-amber-100: #faebc8;
+  --color-amber-200: #f4d896;
+  --color-amber-300: #ecc062;
+  --color-amber-400: #e0a638;
+  --color-amber-500: #c98a1c;
+  --color-amber-600: #a86d14;
+  --color-amber-700: #865413;
+  --color-amber-800: #6e4513;
+  --color-amber-900: #5a3a12;
+  --color-amber-950: #35210a;
+
+  --color-blue-50: #edf5fd;
+  --color-blue-100: #dbeafa;
+  --color-blue-200: #bcd7f4;
+  --color-blue-300: #8ebde9;
+  --color-blue-400: #5f9ede;
+  --color-blue-500: #3f83cd;
+  --color-blue-600: #3169ad;
+  --color-blue-700: #2b5489;
+  --color-blue-800: #274670;
+  --color-blue-900: #243c5d;
+  --color-blue-950: #15263d;
+
+  --color-purple-50: #f5f0fc;
+  --color-purple-100: #ebe0f9;
+  --color-purple-200: #d8c4f2;
+  --color-purple-300: #bf9ce8;
+  --color-purple-400: #a678db;
+  --color-purple-500: #8d57cb;
+  --color-purple-600: #7743b0;
+  --color-purple-700: #62378f;
+  --color-purple-800: #502f74;
+  --color-purple-900: #43295f;
+  --color-purple-950: #2a1a3f;
+}
+
+/* Dark theme: same variable names, different values. Unlayered so it always wins. */
+.dark {
+  --color-surface: #162023;
+
+  --color-slate-50: #0c1315;
+  --color-slate-100: #121b1e;
+  --color-slate-200: #1f2b2f;
+  --color-slate-300: #2e3d42;
+  --color-slate-400: #667a80;
+  --color-slate-500: #8a9ca1;
+  --color-slate-600: #a8b7bb;
+  --color-slate-700: #c3cfd2;
+  --color-slate-800: #dbe3e5;
+  --color-slate-900: #eef2f3;
+
+  --color-brand-50: #11292a;
+  --color-brand-100: #163536;
+  --color-brand-200: #1f4a4a;
+  --color-brand-300: #2c6866;
+  --color-brand-400: #55a29c;
+  --color-brand-700: #9fd5d0;
+  --color-brand-800: #bde4e0;
+  --color-brand-900: #d8f0ee;
+
+  --color-red-50: #2d1618;
+  --color-red-100: #3a1c1f;
+  --color-red-200: #5a2a2e;
+  --color-red-300: #8a3f44;
+  --color-red-400: #c05b5f;
+  --color-red-700: #f2a0a0;
+  --color-red-800: #f6b8b8;
+  --color-red-900: #f9d0d0;
+
+  --color-green-50: #12261b;
+  --color-green-100: #173320;
+  --color-green-200: #1f4a2e;
+  --color-green-300: #2f6e45;
+  --color-green-400: #4a9a69;
+  --color-green-700: #8fdcab;
+  --color-green-800: #aae7c0;
+  --color-green-900: #c6f0d6;
+
+  --color-amber-50: #2c2210;
+  --color-amber-100: #3a2d12;
+  --color-amber-200: #5a4417;
+  --color-amber-300: #8a6720;
+  --color-amber-400: #c08a2c;
+  --color-amber-700: #f0c978;
+  --color-amber-800: #f5d99a;
+  --color-amber-900: #f9e6b8;
+
+  --color-blue-50: #14233a;
+  --color-blue-100: #1b2e4b;
+  --color-blue-200: #274468;
+  --color-blue-300: #3a6396;
+  --color-blue-700: #9cc6f2;
+  --color-blue-800: #b6d6f7;
+  --color-blue-900: #d0e5fa;
+
+  --color-purple-50: #231a38;
+  --color-purple-100: #2c2148;
+  --color-purple-200: #40306a;
+  --color-purple-300: #6a4ba3;
+  --color-purple-700: #cdb0f3;
+  --color-purple-800: #dcc7f7;
+  --color-purple-900: #e8dbfa;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; color-scheme: light; }
+  html.dark { color-scheme: dark; }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--color-slate-50);
+    color: var(--color-slate-800);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* A quiet dotted grid that fades out toward the bottom of the screen. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: radial-gradient(color-mix(in oklab, var(--color-slate-400) 38%, transparent) 1px, transparent 1.3px);
+    background-size: 26px 26px;
+    -webkit-mask-image: linear-gradient(to bottom, #000, transparent 75%);
+    mask-image: linear-gradient(to bottom, #000, transparent 75%);
+  }
+
+  h1, h2 { letter-spacing: -0.012em; }
+
+  input:not([type="file"]):not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    background-color: var(--color-surface);
+    color: var(--color-slate-900);
+  }
+  input::placeholder,
+  textarea::placeholder { color: var(--color-slate-400); }
+
+  ::selection { background: color-mix(in oklab, var(--color-brand-400) 35%, transparent); }
+  * { scrollbar-width: thin; scrollbar-color: var(--color-slate-300) transparent; }
+  :focus-visible { outline-color: var(--color-brand-500); }
+}
+
+/* Motion that answers an action: dialogs, menus, toasts. */
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pop-in { from { opacity: 0; transform: translateY(-4px) scale(0.97); } to { opacity: 1; transform: none; } }
+@keyframes slide-in { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: none; } }
+@keyframes shimmer { 0% { background-position: 100% 0; } 100% { background-position: -100% 0; } }
+
+.animate-fade { animation: fade-in 0.18s ease-out backwards; }
+.animate-pop { animation: pop-in 0.16s ease-out backwards; }
+.animate-slide-in { animation: slide-in 0.25s ease-out backwards; }
+
+.skeleton {
+  background-image: linear-gradient(90deg, var(--color-slate-100) 25%, var(--color-slate-200) 50%, var(--color-slate-100) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+/* The one orchestrated moment: the hiring pipeline on the sign-in page. */
+@keyframes pipeline-draw { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes pipeline-step { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: none; } }
+.pipeline-line { transform-origin: top; animation: pipeline-draw 1.3s ease-out 0.2s backwards; }
+.pipeline-step { animation: pipeline-step 0.5s ease-out backwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+/* Sign-in extras */
+@keyframes rise-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes shake {
+  10%, 90% { transform: translateX(-1px); }
+  20%, 80% { transform: translateX(2px); }
+  30%, 50%, 70% { transform: translateX(-4px); }
+  40%, 60% { transform: translateX(4px); }
+}
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgba(134, 192, 187, 0.55); }
+  100% { box-shadow: 0 0 0 12px rgba(134, 192, 187, 0); }
+}
+.animate-rise { animation: rise-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.1s backwards; }
+.animate-shake { animation: shake 0.45s ease-in-out; }
+.pipeline-done { animation: pulse-ring 1.2s ease-out 1.9s 2; }
+.hero-surface {
+  background-image:
+    radial-gradient(420px circle at var(--mx, 30%) var(--my, 20%), rgba(255, 255, 255, 0.08), transparent 65%),
+    radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1.3px);
+  background-size: auto, 26px 26px;
+}
+
+/* Hover polish */
+@keyframes toast-bar { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+@keyframes route-bar { 0% { width: 0; opacity: 1; } 70% { width: 85%; opacity: 1; } 100% { width: 100%; opacity: 0; } }
+.toast-bar { transform-origin: left; animation: toast-bar linear forwards; }
+.route-bar { animation: route-bar 0.7s ease-out forwards; }
+
+/* Tooltips for icon buttons: add data-tip="Text" (the element must already be positioned). */
+[data-tip]::after {
+  content: attr(data-tip);
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translate(-50%, -4px);
+  z-index: 60;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: rgba(10, 16, 18, 0.92);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+[data-tip]:hover::after,
+[data-tip]:focus-visible::after { opacity: 1; transform: translate(-50%, 0); }
+[data-tip][data-tip-align="end"]::after { left: auto; right: 0; transform: translate(0, -4px); }
+[data-tip][data-tip-align="end"]:hover::after,
+[data-tip][data-tip-align="end"]:focus-visible::after { transform: translate(0, 0); }
+[data-tip][data-tip-pos="top"]::after { top: auto; bottom: calc(100% + 8px); }
+[data-tip][aria-expanded="true"]::after { display: none; }
